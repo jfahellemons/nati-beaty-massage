@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Turnstile } from "@/components/Turnstile";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
@@ -59,6 +59,7 @@ function StarInput({ defaultValue, error }: { defaultValue?: string; error?: str
                 onChange={() => setValue(n)}
                 className="peer sr-only"
                 required
+                data-invalid={error ? "" : undefined}
               />
               <span className="sr-only">
                 {n} {n === 1 ? "ster" : "sterren"}: {ratingLabels[n - 1]}
@@ -111,8 +112,21 @@ export function ReviewForm({
   const errors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
   const values = state.status === "error" ? (state.values ?? {}) : {};
 
+  const formRef = useRef<HTMLFormElement>(null);
+
   useEffect(() => {
     if (state.status === "success") track("review_submitted");
+    if (state.status !== "error") return;
+    // Errors can sit far above the submit button (on phones especially): bring the
+    // first invalid field into view, or the error message when no field is invalid.
+    const form = formRef.current;
+    const target =
+      form?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid]') ??
+      form?.querySelector<HTMLElement>('[role="alert"]');
+    target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) {
+      target.focus({ preventScroll: true });
+    }
   }, [state]);
 
   if (state.status === "success") {
@@ -133,7 +147,7 @@ export function ReviewForm({
   }
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-6">
+    <form ref={formRef} action={action} noValidate className="flex flex-col gap-6">
       {state.status === "error" && state.message && (
         <p
           role="alert"

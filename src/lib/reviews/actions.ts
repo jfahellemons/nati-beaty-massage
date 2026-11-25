@@ -43,7 +43,13 @@ export async function submitReview(_prev: ReviewFormState, formData: FormData): 
       const key = issue.path[0] as keyof ReviewInput;
       fieldErrors[key] ??= issue.message;
     }
-    return { status: "error", attempt: Date.now(), fieldErrors, values };
+    return {
+      status: "error",
+      attempt: Date.now(),
+      message: "Niet alle velden zijn goed ingevuld. Controleer de gemarkeerde velden.",
+      fieldErrors,
+      values,
+    };
   }
 
   const ip = await clientIp();

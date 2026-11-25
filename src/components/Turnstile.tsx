@@ -44,7 +44,13 @@ export function Turnstile({ siteKey, resetKey }: { siteKey?: string; resetKey?: 
     loadTurnstile()
       .then((api) => {
         if (cancelled || !ref.current) return;
-        id = api.render(ref.current, { sitekey: siteKey, language: "nl", size: "flexible" });
+        // "interaction-only": the widget stays hidden unless Cloudflare needs the visitor to click.
+        id = api.render(ref.current, {
+          sitekey: siteKey,
+          language: "nl",
+          size: "flexible",
+          appearance: "interaction-only",
+        });
       })
       .catch((err) => console.error(err));
     return () => {
