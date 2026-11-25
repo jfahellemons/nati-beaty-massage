@@ -211,14 +211,12 @@ export function ReviewForm({
 
         <div className="flex flex-col gap-2.5">
           <label htmlFor="text" className={label}>
-            Uw ervaring*
+            Uw ervaring <span className="font-normal text-muted-2">(optioneel)</span>
           </label>
           <textarea
             id="text"
             name="text"
             rows={5}
-            required
-            minLength={20}
             maxLength={800}
             defaultValue={values.text}
             aria-invalid={!!errors.text}

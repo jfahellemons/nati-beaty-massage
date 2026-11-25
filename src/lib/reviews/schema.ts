@@ -15,11 +15,8 @@ export const reviewSchema = z.object({
     .int()
     .min(1, { error: "Geef een beoordeling van 1 tot 5 sterren." })
     .max(5, { error: "Geef een beoordeling van 1 tot 5 sterren." }),
-  text: z
-    .string()
-    .trim()
-    .min(20, { error: "Schrijf minimaal 20 tekens." })
-    .max(800, { error: "Gebruik maximaal 800 tekens." }),
+  // Optional: a review can be just a star rating.
+  text: z.string().trim().max(800, { error: "Gebruik maximaal 800 tekens." }),
   consent: z.literal("on", { error: "Geef toestemming om uw review te publiceren." }),
 });
 

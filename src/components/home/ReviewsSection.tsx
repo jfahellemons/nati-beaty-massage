@@ -32,9 +32,13 @@ export async function ReviewsSection() {
             <li key={r.id} data-reveal>
               <figure className="flex h-full flex-col gap-5 rounded-card border border-line-soft bg-cream p-7">
                 <Stars rating={r.rating} className="stars-fill text-bronze" />
-                <blockquote className="flex-1 font-serif text-[21px] leading-snug text-pretty text-ink">
-                  “{r.text}”
-                </blockquote>
+                {r.text ? (
+                  <blockquote className="flex-1 font-serif text-[21px] leading-snug text-pretty text-ink">
+                    “{r.text}”
+                  </blockquote>
+                ) : (
+                  <div className="flex-1" />
+                )}
                 <figcaption className="flex flex-col gap-0.5 border-t border-line-softer pt-4">
                   <span className="text-[15px] font-medium">{r.name}</span>
                   <span className="text-[13px] text-muted-2">{getService(r.serviceSlug)?.title}</span>
