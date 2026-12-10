@@ -93,7 +93,7 @@ export const services: Service[] = [
     description: [
       "Inclusief het verwijderen van eelt en harde plekjes, nagelriemverzorging, exfoliatie, nagellak en een ontspannende voetmassage.",
     ],
-    prices: { 60: 60 },
+    prices: { 60: 40 },
     image: imgPedicure,
     imageAlt: "Verzorgende pedicure behandeling",
     icon: "M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z",

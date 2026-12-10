@@ -46,7 +46,7 @@ Domain: **natalybeautymassages.nl** · Booking: **own reservation system** (no C
 | Ontspannende craniofaciale massage | `craniofaciale-massage` | €35 | €55 | €65 | €90 | 30 – 90 min · vanaf €35 |
 | Rug-, nek- en schoudermassage | `rug-nek-schoudermassage` | €35 | €50 | €65 | — | 30 – 75 min · vanaf €35 |
 | Benen- en voetenmassage | `benen-voetenmassage` | €35 | €50 | €65 | — | 30 – 75 min · vanaf €35 |
-| Pedicure SPA | `pedicure-spa` | | €60 | | | 60 min · €60 |
+| Pedicure SPA | `pedicure-spa` | | €40 | | | 60 min · €40 |
 
 > The management app needs the same service list (titles, durations, prices) for manual bookings and emails. The website's `services.ts` stays the source; a copy lives in `nataly-beheer` and must be updated together (checklist in both READMEs).
 >
