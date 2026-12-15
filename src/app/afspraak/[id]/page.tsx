@@ -88,7 +88,12 @@ async function Booking({ params, searchParams }: PageProps<"/afspraak/[id]">) {
         ).map(([k, v]) => (
           <div key={k} className="flex gap-3">
             <dt className="w-28 shrink-0 text-muted-2">{k}</dt>
-            <dd className="first-letter:uppercase">{v}</dd>
+            <dd
+              translate={k === "Prijs" ? "no" : undefined}
+              className={k === "Prijs" ? "notranslate first-letter:uppercase" : "first-letter:uppercase"}
+            >
+              {v}
+            </dd>
           </div>
         ))}
       </dl>

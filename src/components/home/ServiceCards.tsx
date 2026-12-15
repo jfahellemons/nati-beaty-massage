@@ -46,7 +46,7 @@ function ServiceCard({ service, onOpen }: { service: Service; onOpen: () => void
           </span>
           <span className="flex items-baseline gap-1.5 leading-none">
             {hasRange(service) && <span className="text-[13px] text-muted-2">vanaf</span>}
-            <span className="font-serif text-[26px] text-ink">€{lowestPrice(service)}</span>
+            <span translate="no" className="notranslate font-serif text-[26px] text-ink">{`€${lowestPrice(service)}`}</span>
           </span>
         </div>
         <div className="mt-1.5 flex items-center justify-between gap-3">
@@ -131,7 +131,7 @@ function ServiceDialog({ service, open, onClose }: { service: Service; open: boo
                   <Icon name="clock" size={15} className="text-bronze-deep" />
                   {min} min
                 </span>
-                <span className="font-serif text-[22px] leading-none text-ink">€{price}</span>
+                <span translate="no" className="notranslate font-serif text-[22px] leading-none text-ink">{`€${price}`}</span>
               </div>
             ))}
           </div>

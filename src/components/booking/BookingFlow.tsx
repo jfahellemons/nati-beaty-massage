@@ -341,7 +341,7 @@ export function BookingFlow({
                         </span>
                         <span className="flex shrink-0 items-baseline gap-1 whitespace-nowrap">
                           {hasRange(s) && <span className="text-xs text-muted-2">vanaf</span>}
-                          <span className="font-serif text-[19px]">€{lowestPrice(s)}</span>
+                          <span translate="no" className="notranslate font-serif text-[19px]">{`€${lowestPrice(s)}`}</span>
                         </span>
                       </button>
                     </li>
@@ -370,7 +370,7 @@ export function BookingFlow({
                         )}
                       >
                         <span className="text-[15px]">{d} minuten</span>
-                        <span className="font-serif text-2xl">€{service.prices[d as Duration]}</span>
+                        <span translate="no" className="notranslate font-serif text-2xl">{`€${service.prices[d as Duration]}`}</span>
                       </button>
                     </li>
                   ))}
@@ -530,7 +530,12 @@ export function BookingFlow({
                   ).map(([k, v]) => (
                     <div key={k} className="flex gap-3">
                       <dt className="w-28 shrink-0 text-muted-2">{k}</dt>
-                      <dd className={k === "Wanneer" ? "first-letter:uppercase" : undefined}>{v}</dd>
+                      <dd
+                        translate={k === "Prijs" ? "no" : undefined}
+                        className={k === "Wanneer" ? "first-letter:uppercase" : k === "Prijs" ? "notranslate" : undefined}
+                      >
+                        {v}
+                      </dd>
                     </div>
                   ))}
                   {details.notes && (
@@ -591,7 +596,11 @@ export function BookingFlow({
         {/* Footer */}
         {step !== "done" && (
           <div className="flex shrink-0 flex-col gap-3 border-t border-line bg-ivory px-5 pt-3.5 pb-[calc(14px+env(safe-area-inset-bottom))] md:px-7 md:pb-4">
-            {summary && <p className="truncate text-sm text-ink first-letter:uppercase">{summary}</p>}
+            {summary && (
+              <p translate="no" className="notranslate truncate text-sm text-ink first-letter:uppercase">
+                {summary}
+              </p>
+            )}
             {step === "details" && (
               <button
                 type="submit"
